@@ -1,0 +1,30 @@
+.floor-plan {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--exhibit-inner-radius);
+  background: radial-gradient(ellipse at 45% 42%, #f8fafc, var(--exhibit-accent-tint));
+}
+.floor-plan svg { display: block; width: 100%; }
+.floor-plan .pin.static { cursor: default; }
+.map-key {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 32px;
+  margin-top: 20px;
+}
+.map-key .map-item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 12px;
+  min-height: 28px;
+  line-height: 28px;
+  text-align: left;
+  color: var(--exhibit-ink);
+  font-size: var(--exhibit-body);
+}
+.map-key b { color: var(--exhibit-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.map-sections { display: grid; gap: 22px; padding-top: 24px; }
+.map-section + .map-section { border-top: 1px solid var(--exhibit-divider); padding-top: 22px; }
+.map-section h3 { margin: 0; color: var(--exhibit-ink); font-size: 24px; line-height: 32px; font-weight: 600; }

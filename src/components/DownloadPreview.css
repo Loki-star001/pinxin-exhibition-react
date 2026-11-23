@@ -1,0 +1,14 @@
+.download-preview { position:relative; isolation:isolate; }
+.hall-sheet .download-icon {
+  position:absolute; right:12px; bottom:12px; display:inline-flex; align-items:center; gap:8px;
+  min-height:48px; padding:0 15px; white-space:nowrap; font-size:20px; font-weight:500;
+  border:1px solid #a5c9ff; border-radius:24px; background:#fff; color:#0456d1;
+}
+.hall-sheet .download-icon:active { background:#e4eeff; }
+.hall-sheet .download-preview:has(video) .download-icon { bottom: 64px; }
+.download-overlay {
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:12px; border-radius:var(--exhibit-inner-radius); background:rgba(246,249,255,.96); overflow:auto;
+}
+.hall-sheet .download-overlay .resource-scan img { width:224px; }
+.hall-sheet .download-overlay button { min-height:44px; padding:4px 24px; color:#0456d1; background:#e4eeff; border-radius:24px; }

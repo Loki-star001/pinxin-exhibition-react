@@ -1,0 +1,50 @@
+.scene-qa-input {
+  width: 100%; height: 100%; min-width: 0; min-height: 0;
+  margin: 0; container-type: size; pointer-events: auto;
+}
+.scene-qa-input-bar {
+  display: flex; align-items: center; gap: 20cqh;
+  width: 100%; height: 100%; box-sizing: border-box;
+  padding: 0 32cqh 0 16cqh;
+  border-radius: var(--scene-dialog-radius, 24px);
+  border: var(--scene-control-glass-border, 1.5px solid #fff);
+  background: var(--scene-control-glass-background, linear-gradient(160deg, rgba(255,255,255,.86), rgba(246,249,255,.74)));
+  box-shadow: var(--scene-control-glass-shadow, 0 4px 16px rgba(35,55,83,.07), inset 0 1px 0 #fff);
+  backdrop-filter: blur(var(--scene-control-glass-blur, 14px)); -webkit-backdrop-filter: blur(var(--scene-control-glass-blur, 14px));
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+.scene-qa-input .scene-qa-input-field {
+  flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0 !important;
+  outline: none !important; box-shadow: none !important; background: transparent; color: #1D2129;
+  font-size: var(--scene-input-font-size,24px); line-height: 1.5; letter-spacing: .02em;
+}
+.scene-qa-input-field:focus, .scene-qa-input-field:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.scene-qa-input-field::placeholder, .scene-qa-input-field.is-static { color: #4E5969; }
+.scene-qa-input-field.is-static {
+  display: flex; align-items: center; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; user-select: none;
+}
+.scene-qa-input-action {
+  display: grid; place-items: center; flex-shrink: 0; width: 64px; height: 64px;
+  padding: 0; margin-right: -4cqh; border: 0; border-radius: 8cqh;
+  background: transparent; color: #263B52; cursor: pointer; touch-action: manipulation;
+  transition: transform .18s ease, opacity .18s ease;
+}
+.scene-qa-input-action.is-stop { color: #F53F3F; }
+.scene-qa-input-action:active { transform: scale(.96); }
+.scene-qa-input-action:focus-visible { outline: 3px solid #165DFF; outline-offset: 4px; }
+.scene-qa-input-action.is-send {
+  background: transparent;
+  color: #165DFF;
+}
+.scene-qa-input-action.is-send:hover {
+  color: #279BFF;
+}
+.scene-qa-input-action.is-send:active {
+  color: #0E42D2;
+}
+.scene-qa-input-icon { width: var(--scene-icon-small-size,40px); height: var(--scene-icon-small-size,40px); }

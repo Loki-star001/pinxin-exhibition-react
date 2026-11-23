@@ -1,0 +1,58 @@
+.exhibition-page .kiosk-screen {
+  /* 数字人大屏2.svg，尺寸按原生 1080 × 1920 画布。
+     文本在 SVG 中已转曲，字体大小按字形高度及版面估算。 */
+  --exhibit-ink: #212630;
+  --exhibit-muted: #525e71;
+  --exhibit-accent: #0468fe;
+  --exhibit-accent-tint: #f0f5ff;
+  --exhibit-divider: rgba(82, 94, 113, .2);
+  --exhibit-rail-glass: rgba(255, 255, 255, .6);
+  --exhibit-panel-glass: rgba(255, 255, 255, .8);
+  --exhibit-outline: inset 0 0 0 2px #fff;
+  --exhibit-frame-radius: 16px;
+  --exhibit-inner-radius: 8px;
+  --exhibit-pill-radius: 20px;
+  --exhibit-panel-inset: 32px;
+  --exhibit-block-gap: 32px;
+  --exhibit-row-gap: 12px;
+  --exhibit-title: 28px;
+  --exhibit-heading: 24px;
+  --exhibit-body: 20px;
+}
+.exhibition-page .kiosk-screen-frame { overflow: hidden; }
+.exhibit-portrait .scene-person-preview {
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: linear-gradient(145deg, #f6f9ff, #d9e6fa);
+  box-shadow: 0 3px 16px #314a7020;
+}
+.exhibit-portrait .scene-person-preview :is(.scene-person-fallback, .scene-person-canvas) {
+  inset: auto;
+  top: -22%;
+  left: 50%;
+  width: 173%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  transform: translateX(-50%);
+}
+.exhibition-page .scene-person-preview { transition: opacity 150ms ease; }
+.person-switching .scene-person-preview { opacity: 0; }
+.exhibition-page .exhibit-dialog-enter-active,
+.exhibition-page .exhibit-dialog-leave-active { transition: opacity 185ms ease, transform 185ms ease; }
+.exhibition-page .exhibit-dialog-enter-from,
+.exhibition-page .exhibit-dialog-leave-to { opacity: 0; transform: translateY(12px) scale(.985); }
+.exhibit-in-motion .hall-sheet,
+.exhibition-page :is(.exhibit-dialog-enter-active, .exhibit-dialog-leave-active)
+  :is(.scene-qa-surface, .scene-qa-input-bar) {
+  background: rgba(248, 250, 255, .94);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .exhibition-page .kiosk-screen-frame,
+  .exhibition-page .scene-person-preview,
+  .exhibition-page .exhibit-dialog-enter-active,
+  .exhibition-page .exhibit-dialog-leave-active { transition: none; }
+}

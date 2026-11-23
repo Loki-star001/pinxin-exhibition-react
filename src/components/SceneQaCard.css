@@ -1,0 +1,371 @@
+/* 提问态：自适应紧凑高度；进入思考中时立即展开为最大高度 72cqh，回答态与历史态维持最大高度 */
+.scene-qa-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 0 1 auto;
+  width: 100%;
+  height: auto;
+  max-height: 72cqh;
+  min-width: 0;
+  min-height: 0;
+  pointer-events: auto;
+  transition: height 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scene-qa-card.is-thinking,
+.scene-qa-card.is-answer {
+  height: 72cqh;
+  flex: 1 1 auto;
+}
+/* 查看历史展开交互框：高度变高为大概 600px，展示所有历史对话 */
+.scene-qa-card.is-history {
+  height: 600px !important; max-height: 600px !important; flex: 0 0 600px !important;
+}
+.scene-qa-card.is-idle {
+  pointer-events: none;
+}
+/* 对话框按状态自适应：提问态自适应高度；进入思考中与回答态填满 72cqh，查看历史展开至 600px */
+.scene-qa-surface {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 72cqh;
+  padding: var(--scene-dialog-padding-y, 24px) var(--scene-dialog-padding-x, 36px);
+  border-radius: var(--scene-dialog-radius, 24px);
+  border: 1.5px solid #FFFFFF;
+  background:
+    linear-gradient(135deg, rgba(221, 239, 255, 0.5) 0%, rgba(238, 240, 250, 0.5) 100%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4));
+  background-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 16px rgba(35, 55, 83, 0.06), inset 0 1px 0 #FFFFFF;
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  overflow: hidden;
+  transform-origin: center bottom;
+  transition:
+    height 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    max-height 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+.scene-qa-card.is-thinking .scene-qa-surface,
+.scene-qa-card.is-answer .scene-qa-surface {
+  height: 100%;
+  max-height: 100%;
+  justify-content: space-between;
+}
+.scene-qa-card.is-history .scene-qa-surface {
+  height: 600px; max-height: 600px;
+  justify-content: space-between;
+}
+
+.scene-qa-card.has-line-limit:not(.is-history):is(.is-thinking, .is-answer) {
+  height: auto;
+  flex: 0 1 auto;
+}
+.scene-qa-card.has-line-limit:not(.is-history) .scene-qa-surface {
+  height: auto;
+}
+.scene-qa-card.has-line-limit:not(.is-history) .scene-qa-answer-area {
+  height: calc(var(--scene-qa-visible-lines) * var(--scene-dialog-font-size, 28px) * var(--scene-dialog-line-height, 1.5));
+  max-height: calc(var(--scene-qa-visible-lines) * var(--scene-dialog-font-size, 28px) * var(--scene-dialog-line-height, 1.5));
+  min-height: 0;
+  flex: 0 1 auto;
+}
+
+/* 旋转淡蓝光带 (Border Beam) */
+.scene-qa-border-beam {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: 24px;
+  padding: 2.5px;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 1;
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene-qa-card.is-idle .scene-qa-border-beam {
+  opacity: 0;
+}
+
+.scene-qa-border-beam-runner {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  offset-path: rect(0 auto auto 0 round 24px);
+  offset-anchor: 100% 50%;
+  animation: scene-beam-spin 3.8s linear infinite;
+  background: linear-gradient(
+    to left,
+    rgba(39, 155, 255, 0.35) 0%,
+    rgba(16, 214, 251, 0.25) 40%,
+    rgba(16, 214, 251, 0.06) 75%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 4px rgba(39, 155, 255, 0.3));
+}
+
+@keyframes scene-beam-spin {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@supports not (offset-path: rect(0 auto auto 0 round 24px)) {
+  .scene-qa-border-beam-runner {
+    top: 50%;
+    left: 50%;
+    width: 260%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg,
+      transparent 280deg,
+      rgba(16, 214, 251, 0.02) 300deg,
+      rgba(16, 214, 251, 0.1) 325deg,
+      rgba(39, 155, 255, 0.22) 348deg,
+      rgba(39, 155, 255, 0.35) 360deg
+    );
+    animation: scene-beam-conic-spin 3.8s linear infinite;
+  }
+}
+
+@keyframes scene-beam-conic-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-qa-border-beam-runner { animation: none; }
+}
+
+.scene-qa-card.is-idle .scene-qa-surface {
+  opacity: 0;
+  transform: translateY(8px) scale(0.985);
+  pointer-events: none;
+}
+
+.scene-qa-question-row {
+  flex-shrink: 0;
+  min-width: 0;
+}
+.has-answer-row .scene-qa-question-row {
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: none;
+}
+
+.scene-qa-question {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(90deg, #279BFF 0%, #10D6FB 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #279BFF;
+  font-size: var(--scene-dialog-font-size, 28px);
+  font-weight: 500;
+  line-height: var(--scene-dialog-line-height, 1.5);
+  letter-spacing: var(--scene-dialog-letter-spacing, 0.07em);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.scene-qa-answer-area {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.scene-qa-scroll-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.scene-qa-answer {
+  min-height: 0;
+  flex: 1 1 auto;
+  height: 100%;
+  max-height: 100%;
+  padding-right: 12px;
+  color: #1D2129;
+  font-size: var(--scene-dialog-font-size, 28px);
+  font-weight: 400;
+  line-height: var(--scene-dialog-line-height, 1.5);
+  letter-spacing: var(--scene-dialog-letter-spacing, 0.07em);
+  word-break: break-all;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transition: color 0.2s ease;
+}
+.scene-qa-answer::-webkit-scrollbar,
+.scene-qa-history-list::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.scene-qa-minimal-scrollbar {
+  display: none !important;
+}
+.scene-qa-minimal-scrollbar.is-visible,
+.scene-qa-minimal-scrollbar:hover {
+  opacity: 1;
+  pointer-events: auto;
+}
+.scene-qa-minimal-scrollbar.is-dragging {
+  width: 5px;
+  min-width: 4px;
+  background: rgba(107, 119, 133, 0.08);
+}
+.scene-qa-minimal-thumb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: 999px;
+  background: rgba(107, 119, 133, 0.28);
+  cursor: pointer;
+  transition: background-color 0.18s ease, top 0.06s linear, height 0.18s ease;
+}
+.scene-qa-minimal-scrollbar.is-dragging .scene-qa-minimal-thumb {
+  background: rgba(39, 155, 255, 0.58);
+}
+
+.scene-qa-answer.is-muted { color: #86909C; }
+.scene-qa-answer-text { margin: 0; white-space: pre-wrap; }
+
+.scene-qa-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 10px 0;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+  flex-shrink: 0;
+}
+.scene-qa-history-title {
+  color: #1D2129;
+  font-size: var(--scene-dialog-font-size, 28px);
+  font-weight: 500;
+  letter-spacing: var(--scene-dialog-letter-spacing, 0.07em);
+}
+.scene-qa-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  padding-right: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scene-qa-history-item {
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(107, 119, 133, 0.2);
+}
+.scene-qa-history-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.scene-qa-history-q {
+  margin: 0 0 6px;
+  color: #1D2129;
+  font-size: var(--scene-dialog-font-size, 28px);
+  font-weight: 500;
+  line-height: var(--scene-dialog-line-height, 1.5);
+  letter-spacing: var(--scene-dialog-letter-spacing, 0.07em);
+  width: fit-content;
+  max-width: 100%;
+}
+.scene-qa-history-a {
+  margin: 0;
+  color: #1D2129;
+  font-size: var(--scene-dialog-font-size, 28px);
+  font-weight: 400;
+  line-height: var(--scene-dialog-line-height, 1.5);
+  letter-spacing: var(--scene-dialog-letter-spacing, 0.07em);
+}
+
+.scene-qa-in-footer-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+.scene-qa-card.can-show-history:not(.is-idle) .scene-qa-in-footer-collapse,
+.scene-qa-card.is-history .scene-qa-in-footer-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.scene-qa-in-footer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.scene-qa-in-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 10px;
+}
+.scene-qa-inline-btn.is-preview-only { cursor: default !important; pointer-events: none !important; opacity: 0.88; }
+.scene-qa-card .scene-qa-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #4E5969;
+  font-size: var(--scene-dialog-font-size, 26px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: var(--scene-dialog-letter-spacing, 0.07em);
+  cursor: pointer;
+  transition: color 0.18s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+.scene-qa-inline-btn:hover { color: #165DFF; }
+.scene-qa-inline-btn:active { color: #0E42D2; }
+.scene-qa-inline-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.scene-qa-answer p + p { margin-top: 2.4cqh; }
+.scene-qa-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

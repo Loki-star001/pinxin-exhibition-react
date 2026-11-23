@@ -1,0 +1,85 @@
+.exhibit-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  gap: 24px;
+  color: var(--exhibit-ink);
+}
+.exhibit-logo { width: auto; height: 64px; max-width: 230px; object-fit: contain; }
+.exhibit-status-controls {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.exhibit-topbar .screen-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px 0 1px;
+  white-space: nowrap;
+  color: #236044;
+  font-size: 19px;
+  font-weight: 600;
+}
+.exhibit-topbar .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #24a06b; }
+.exhibit-topbar .screen-status.offline { color: #8b3f33; }
+.exhibit-topbar .offline .status-dot { background: #c66252; }
+.exhibit-topbar .utility-button {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  color: var(--exhibit-muted);
+}
+.exhibit-topbar .utility-button:active, .exhibit-topbar .volume-control .utility-button[aria-expanded="true"] {
+  color: var(--exhibit-accent);
+  background: var(--exhibit-accent-tint);
+}
+.exhibit-clock {
+  display: grid;
+  gap: 2px;
+  white-space: nowrap;
+}
+.exhibit-topbar .clock-line { display: flex; align-items: center; gap: 10px; }
+.exhibit-topbar .clock-line time { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.exhibit-topbar .weather-condition { display: flex; align-items: center; gap: 4px; color: var(--exhibit-muted); }
+.exhibit-topbar .calendar-date { color: var(--exhibit-muted); font-size: 16px; line-height: 1.3; }
+.exhibit-topbar .volume-control { position: relative; }
+.exhibit-topbar .volume-popover {
+  position: absolute;
+  border: 1px solid var(--exhibit-divider);
+  border-radius: 18px;
+  background: #f8fbff;
+  color: var(--exhibit-ink);
+  box-shadow: 0 8px 22px #314a7026;
+  z-index: 2;
+  top: calc(100% + 13px);
+  right: 0;
+  width: 252px;
+  padding: 14px 18px;
+}
+.exhibit-topbar .volume-readout { display: flex; justify-content: space-between; gap: 12px; font-size: 19px; }
+.exhibit-topbar .volume-readout output { color: var(--exhibit-accent); font-variant-numeric: tabular-nums; }
+#exhibit-volume-range {
+  width: 100%;
+  height: 42px;
+  margin-top: 6px;
+  accent-color: var(--exhibit-accent);
+  touch-action: none;
+  cursor: pointer;
+}
+.exhibit-fullscreen-message {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #f8fbff;
+  color: var(--exhibit-ink);
+  font-size: 18px;
+  white-space: nowrap;
+}
+

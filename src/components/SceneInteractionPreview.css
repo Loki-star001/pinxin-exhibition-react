@@ -1,0 +1,147 @@
+.exhibition-page { position: fixed; inset: 0; }
+.exhibition-page .kiosk-preview-page { background: #151b25; }
+.exhibition-page .kiosk-screen { border-radius: 0; }
+.exhibition-page .scene-person-preview { position: absolute; }
+
+.kiosk-preview-page { height: 100%; display: flex; flex-direction: column; color: #1d2129; font-size: 14px; background: #f7f8fa; }
+.kiosk-preview-stage { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.kiosk-screen-frame { position: relative; flex-shrink: 0; }
+.kiosk-screen { position: absolute; left: 0; top: 0; transform-origin: top left; overflow: hidden; isolation: isolate; color: #35405b; font-size: 18px; line-height: 1.5; border-radius: 4px; }
+.kiosk-screen *, .kiosk-screen *::before, .kiosk-screen *::after { box-sizing: border-box; }
+.kiosk-screen :where(button, input) { font: inherit; }
+.kiosk-screen button { cursor: pointer; }
+.kiosk-screen button { transition: background-color .16s ease, border-color .16s ease, color .16s ease; -webkit-tap-highlight-color: transparent; }
+.kiosk-screen button:not(:disabled):active { filter: brightness(.94); }
+.kiosk-screen button:disabled { cursor: not-allowed; opacity: .5; }
+.kiosk-screen :is(button, input:not(.scene-qa-input-field):not([type="range"]), [tabindex]:not([tabindex="-1"])):focus-visible { outline: 2px solid #0468fe; outline-offset: -2px; }
+.kiosk-screen [tabindex="-1"]:focus,
+.kiosk-screen [tabindex="-1"]:focus-visible,
+.kiosk-screen input[type="range"]:focus-visible { outline: none; }
+.kiosk-backdrop { position: absolute; inset: 0; background-size: cover; background-position: center; pointer-events: none; z-index: 0; }
+.kiosk-scene-object { position: absolute; margin: 0; object-fit: contain; }
+.kiosk-art, .kiosk-time, .kiosk-subtitle { pointer-events: none; }
+.kiosk-screen .elder2-multimedia { box-shadow: none; object-fit: contain; }
+.kiosk-qa-composite {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+  overflow: visible;
+  pointer-events: none;
+}
+.kiosk-qa-composite-input {
+  width: 100%;
+  height: 24.5cqh;
+  margin-top: 3.5cqh;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+.kiosk-qa-composite .kiosk-progress,
+.kiosk-qa-composite .kiosk-muted,
+.kiosk-qa-composite .kiosk-answer-actions,
+.kiosk-qa-composite .kiosk-answer-actions span {
+  font-size: var(--scene-dialog-font-size, 28px);
+}
+@keyframes kiosk-pulse { to { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .kiosk-screen * { animation: none !important; } }
+
+.kiosk-input-voice-orb {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  padding: 0; margin: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer; touch-action: manipulation;
+}
+.kiosk-input-voice-orb:focus-visible { outline: 3px solid #165DFF; outline-offset: 5px; }
+.kiosk-conversation-orb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.kiosk-conversation-orb:focus-visible {
+  outline: 3px solid #165DFF;
+  outline-offset: 8px;
+}
+.kiosk-conversation-orb:active { filter: brightness(0.96); }
+
+/* 交互球 -> 中间输入框 丝滑过渡变形容器 (Morph Pill) */
+.scene-conversation-morph-pill {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 0 6px;
+  overflow: hidden;
+  z-index: 45;
+  pointer-events: none;
+  border: 1.5px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transform-origin: center center;
+  transition:
+    left 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    top 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms ease,
+    background 300ms ease,
+    box-shadow 300ms ease;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+.scene-conversation-morph-pill.is-active-capsule {
+  border-color: #FFFFFF;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(246, 249, 255, 0.74));
+  box-shadow: 0 4px 16px rgba(35, 55, 83, 0.07), inset 0 1px 0 #FFFFFF;
+}
+
+.scene-morph-orb-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: width 380ms cubic-bezier(0.16, 1, 0.3, 1), height 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scene-morph-content {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  height: 100%;
+  transition: opacity 260ms ease 100ms;
+}
+
+.scene-morph-placeholder {
+  color: #4E5969;
+  font-size: var(--scene-input-font-size, 24px);
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.02em;
+}
+
+.scene-morph-action {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 64px; height: 64px;
+  color: #263B52;
+}
+
+.scene-morph-icon {
+  width: var(--scene-icon-small-size, 40px); height: var(--scene-icon-small-size, 40px);
+}
